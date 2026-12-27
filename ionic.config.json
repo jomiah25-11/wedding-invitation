@@ -1,0 +1,7 @@
+{
+  "name": "dusty-blue-wedding",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

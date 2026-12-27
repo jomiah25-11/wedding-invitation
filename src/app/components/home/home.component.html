@@ -1,0 +1,128 @@
+
+<section class="home-section" id="home">
+
+  <!-- Navigation -->
+  <nav class="wedding-nav">
+
+    <a
+      class="nav-brand"
+      (click)="scrollToSection('home')"
+      aria-label="Back to Home"
+    >
+      B <span>&amp;</span> I
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Toggle navigation"
+      [attr.aria-expanded]="menuOpen"
+      (click)="menuOpen = !menuOpen"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Navigation Links -->
+    <div class="nav-links" [class.active]="menuOpen">
+
+      @for (item of navigation; track item.target) {
+        <button
+          type="button"
+          (click)="scrollToSection(item.target)"
+        >
+          {{ item.label }}
+        </button>
+      }
+
+    </div>
+
+  </nav>
+
+  <!-- Home Hero Section -->
+  <main class="home-hero">
+
+    <p class="hero-eyebrow">
+      THE BEGINNING OF OUR FOREVER
+    </p>
+
+    <h1>
+      Byron <span>&amp;</span> Ivy
+    </h1>
+
+    <div class="hero-divider">
+      <span></span>
+      <i>✦</i>
+      <span></span>
+    </div>
+
+    <p class="hero-subtitle">
+      Two hearts, one forever.
+    </p>
+
+    <p class="hero-description">
+      With grateful hearts, we invite you to witness
+      the beginning of our forever.
+    </p>
+
+    <!-- Wedding Date and Time -->
+<div class="wedding-date">
+  <span>SUNDAY, JANUARY 24, 2027</span>
+  <span class="date-separator">·</span>
+  <span>2:00 PM</span>
+</div>
+    <!-- Couple Photograph -->
+    <div class="hero-photo">
+
+      <img
+        src="assets/images/homepage-photo.jpg"
+        alt="Byron and Ivy wedding portrait"
+      />
+
+    </div>
+
+   <button
+  class="discover-button"
+  type="button"
+  (click)="scrollToSection('story')"
+>
+  DISCOVER OUR STORY
+  <span>↓</span>
+</button>
+
+  </main>
+
+  <!-- Home Footer Detail -->
+  <div class="home-bottom">
+
+    <span>27</span>
+
+    <p>
+      TOGETHER, FOREVER
+    </p>
+
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  @if (showBackToTop) {
+
+    <button
+      class="back-to-top"
+      type="button"
+      aria-label="Back to top"
+      (click)="backToTop()"
+    >
+
+      <span>↑</span>
+
+      <small>
+        BACK TO TOP
+      </small>
+
+    </button>
+
+  }
+
+</section>

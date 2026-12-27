@@ -1,0 +1,154 @@
+
+<section class="story-section" id="story">
+
+  <div class="story-container">
+
+    <!-- LEFT: THREE-PHOTO CAROUSEL -->
+    <div
+      class="story-photo-wrapper"
+      (touchstart)="onTouchStart($event)"
+      (touchend)="onTouchEnd($event)"
+    >
+
+      <div class="story-photo-frame">
+
+        <!-- Carousel Images -->
+        @for (photo of photos; track photo.src; let i = $index) {
+  <img
+    [src]="photo.src"
+    [alt]="photo.alt"
+    class="story-photo"
+    [class.active]="currentPhoto === i"
+  />
+}
+
+        <!-- Photo Caption -->
+        <div class="photo-caption">
+          BYRON &amp; IVY
+        </div>
+
+        <!-- Previous Button -->
+        <button
+          class="carousel-arrow previous"
+          type="button"
+          aria-label="Previous photo"
+          (click)="previousPhoto(); startCarousel()"
+        >
+          ‹
+        </button>
+
+        <!-- Next Button -->
+        <button
+          class="carousel-arrow next"
+          type="button"
+          aria-label="Next photo"
+          (click)="nextPhoto(); startCarousel()"
+        >
+          ›
+        </button>
+
+      </div>
+
+      <!-- Carousel Indicators -->
+      <div class="carousel-indicators">
+
+        @for (photo of photos; track photo.src; let i = $index) {
+          <button
+            type="button"
+            [class.active]="currentPhoto === i"
+            [attr.aria-label]="'Show photo ' + (i + 1)"
+            [attr.aria-current]="currentPhoto === i ? 'true' : null"
+            (click)="selectPhoto(i)"
+          ></button>
+        }
+
+      </div>
+
+      <!-- Decorative Gold Corners -->
+      <span class="photo-decoration photo-decoration-top"></span>
+      <span class="photo-decoration photo-decoration-bottom"></span>
+
+    </div>
+
+
+    <!-- RIGHT: LOVE STORY CONTENT -->
+    <div class="story-content">
+
+      <!-- Section Label -->
+      <p class="story-eyebrow">
+        CHAPTER ONE <span>/</span> THE LOVE STORY
+      </p>
+
+      <!-- Main Heading -->
+      <h2>
+        A Love That <em>Found Its Way</em>
+      </h2>
+
+      <!-- Decorative Divider -->
+      <div class="story-divider">
+        <span>✧</span>
+        <i></i>
+      </div>
+
+      <!-- Story Description -->
+      <div class="story-description">
+
+        <p>
+         Sometimes, the most beautiful things happen when we least expect them. Little did we know that living just a few steps away from each other would eventually lead us to something so special.
+        </p>
+
+        <p>
+          What began as simply being part of the same neighborhood slowly turned into shared moments, unexpected conversations, and a connection we never imagined would grow into love.
+        </p>
+
+        <p>
+            As we look back, we realize that some things are simply meant to happen. What once felt like an ordinary day became the beginning of our forever. And now, we are excited to take the next step together, surrounded by the people who have been part of our journey.
+        </p>
+      </div>
+
+      <!-- Closing Message -->
+      <p class="story-closing">
+        Here's to our forever.
+      </p>
+
+      <!-- Couple Initials -->
+      <div class="story-signature">
+        <span>B</span>
+        <i>&amp;</i>
+        <span>I</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SECOND OUR STORY SECTION -->
+<section class="story-highlight">
+
+  <div class="highlight-container">
+
+    <div class="highlight-photo-frame">
+      <img
+        src="assets/images/story-highlight.jpg"
+        alt="A special moment together"
+        class="highlight-photo"
+      />
+
+      <div class="corner-decoration top-left"></div>
+      <div class="corner-decoration top-right"></div>
+      <div class="corner-decoration bottom-left"></div>
+      <div class="corner-decoration bottom-right"></div>
+    </div>
+
+    <div class="highlight-caption">
+      <span class="star">✧</span>
+      <p>Somewhere along the way, we found our way to forever.</p>
+      <span class="star">✧</span>
+    </div>
+
+  </div>
+
+</section>

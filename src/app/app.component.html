@@ -1,0 +1,8 @@
+
+@if (showHome) {
+  <app-home></app-home>
+
+  <app-our-story></app-our-story>
+} @else {
+  <app-envelope (opened)="showHome = true"></app-envelope>
+}

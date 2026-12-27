@@ -1,0 +1,1312 @@
+
+/* =========================================
+   1. BASE AND COLOR PALETTE
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+$blue-light: #A4C1D5;
+$blue-soft: #799AAF;
+$blue-steel: #557B9A;
+$blue-deep: #2C4D6D;
+$blue-dark: #203E5B;
+$navy: #142B43;
+$navy-overlay: rgba(15, 35, 58, 0.76);
+
+$white: #FFFFFF;
+$ivory: #F8FAFC;
+$gold: #C5A66D;
+
+/* =========================================
+   2. LANDING PAGE
+========================================= */
+
+.envelope-landing {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.fabric-background {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  padding: clamp(20px, 3vh, 36px) 20px;
+  overflow: hidden;
+
+  background-color: $navy;
+
+  /* Desktop background */
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(15, 35, 58, 0.79),
+      rgba(32, 62, 91, 0.72)
+    ),
+    url('/assets/images/desktop-background.jpg');
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* Elegant frame */
+.fabric-background::before {
+  content: "";
+  position: absolute;
+  inset: 17px;
+  z-index: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.07),
+    transparent 45%,
+    transparent 70%,
+    rgba(197, 166, 109, 0.06)
+  );
+
+  pointer-events: none;
+}
+
+/* Subtle texture */
+.fabric-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  opacity: 0.10;
+  pointer-events: none;
+
+  background-image: repeating-radial-gradient(
+    circle at 25% 25%,
+    rgba(255, 255, 255, 0.22) 0,
+    transparent 0.8px,
+    transparent 3.5px
+  );
+
+  background-size: 9px 9px;
+}
+
+/* =========================================
+   3. DECORATIVE DETAILS
+========================================= */
+
+.background-decoration {
+  position: absolute;
+  z-index: 1;
+
+  color: rgba(255, 255, 255, 0.8);
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+
+  pointer-events: none;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+.decoration-top {
+  top: 7%;
+  left: 9%;
+}
+
+.decoration-bottom {
+  right: 9%;
+  bottom: 7%;
+}
+
+/* =========================================
+   4. MAIN CONTENT
+========================================= */
+
+.envelope-scene {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: min(94%, 820px);
+  gap: clamp(15px, 2.2vh, 25px);
+
+  margin: 0 auto;
+  perspective: 1600px;
+}
+
+/* =========================================
+   5. INVITATION TYPOGRAPHY
+========================================= */
+
+.invitation-heading {
+  width: 100%;
+  flex-shrink: 0;
+  text-align: center;
+
+  animation: fadeIn 1.2s ease both;
+}
+
+.eyebrow {
+  margin: 0 0 clamp(9px, 1.5vh, 15px);
+
+  color: rgba(255, 255, 255, 0.86);
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+
+  letter-spacing: 4.8px;
+  line-height: 1.8;
+}
+
+.invitation-heading h1 {
+  margin: 0;
+
+  color: $white;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 5.6vw, 74px);
+  font-weight: 400;
+
+  line-height: 0.98;
+  letter-spacing: -1.4px;
+
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.20);
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+  margin: clamp(11px, 1.6vh, 18px) auto 10px;
+
+  span {
+    width: 48px;
+    height: 1px;
+    background: $gold;
+  }
+
+  i {
+    color: $gold;
+    font-size: 12px;
+    font-style: normal;
+  }
+}
+
+.couple-names {
+  margin: 0;
+
+  color: $white;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 3.9vw, 43px);
+  font-weight: 500;
+  font-style: italic;
+
+  letter-spacing: 1.5px;
+
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+.couple-names span {
+  padding: 0 5px;
+  color: $gold;
+  font-style: normal;
+}
+
+.invitation-description {
+  max-width: 490px;
+  margin: 9px auto 0;
+
+  color: rgba(255, 255, 255, 0.91);
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 400;
+
+  line-height: 1.5;
+  letter-spacing: 0.25px;
+}
+
+/* =========================================
+   6. ENVELOPE
+========================================= */
+
+.envelope {
+  position: relative;
+  isolation: isolate;
+
+  width: min(76vw, 530px);
+  max-width: 100%;
+
+  flex-shrink: 0;
+  aspect-ratio: 1.55 / 1;
+
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 3px;
+
+  background: $blue-dark;
+  transform-style: preserve-3d;
+
+  box-shadow:
+    0 38px 70px rgba(0, 0, 0, 0.35),
+    0 16px 32px rgba(0, 0, 0, 0.22),
+    0 4px 10px rgba(0, 0, 0, 0.16),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25);
+
+  transition:
+    transform 1s ease,
+    box-shadow 400ms ease;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    145deg,
+    #527895 0%,
+    #345C7C 42%,
+    #203E5B 100%
+  );
+
+  box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.13);
+}
+
+.envelope-paper {
+  position: absolute;
+  z-index: 1;
+
+  top: 10%;
+  left: 8%;
+
+  width: 84%;
+  height: 85%;
+
+  background: $ivory;
+
+  box-shadow: 0 5px 17px rgba(0, 0, 0, 0.20);
+}
+
+/* =========================================
+   7. ENVELOPE FOLDS
+========================================= */
+
+.envelope-left,
+.envelope-right,
+.envelope-bottom,
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.envelope-left {
+  z-index: 3;
+
+  background: linear-gradient(
+    135deg,
+    #B5CAD8 0%,
+    #7899B0 42%,
+    #365D7D 100%
+  );
+
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform-origin: left center;
+
+  transition: transform 1100ms cubic-bezier(.65, 0, .35, 1);
+}
+
+.envelope-right {
+  z-index: 3;
+
+  background: linear-gradient(
+    225deg,
+    #6689A4 0%,
+    #365D7D 48%,
+    #203E5B 100%
+  );
+
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  transform-origin: right center;
+
+  transition: transform 1100ms cubic-bezier(.65, 0, .35, 1);
+}
+
+.envelope-bottom {
+  z-index: 4;
+
+  background: linear-gradient(
+    180deg,
+    #365D7D 0%,
+    #294D6C 55%,
+    #1C3854 100%
+  );
+
+  clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+  transform-origin: center bottom;
+
+  transition: transform 1100ms cubic-bezier(.65, 0, .35, 1);
+}
+
+.envelope-flap {
+  z-index: 5;
+
+  background: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    #F5F8FA 42%,
+    #DCE8EF 100%
+  );
+
+  clip-path: polygon(0 0, 100% 0, 50% 56%);
+  transform-origin: center top;
+
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.12));
+
+  transition: transform 1100ms cubic-bezier(.65, 0, .35, 1);
+}
+
+/* =========================================
+   8. SILVER WAX SEAL
+========================================= */
+
+.wax-seal {
+  position: absolute;
+  z-index: 7;
+
+  top: 47%;
+  left: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: clamp(64px, 9.5vw, 84px);
+  aspect-ratio: 1;
+
+  padding: 0;
+  overflow: hidden;
+
+  transform: translate(-50%, -50%);
+
+  border: 2px solid $white;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 34% 27%,
+    #FFFFFF 0%,
+    #F5F7F8 36%,
+    #D7E0E5 70%,
+    #AABBC6 100%
+  );
+
+  box-shadow:
+    0 9px 23px rgba(20, 39, 58, 0.42),
+    inset 0 3px 8px rgba(255, 255, 255, 1),
+    inset 0 -4px 8px rgba(44, 77, 109, 0.18),
+    0 0 0 4px rgba(255, 255, 255, 0.88);
+
+  cursor: pointer;
+
+  transition:
+    opacity 350ms ease,
+    transform 350ms ease;
+}
+
+.wax-seal:hover:not(:disabled) {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.wax-seal:focus-visible {
+  outline: 3px solid $gold;
+  outline-offset: 5px;
+}
+
+.wax-seal:disabled {
+  cursor: default;
+}
+
+.seal-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  gap: 2px;
+
+  white-space: nowrap;
+  word-break: keep-all;
+
+  color: $blue-dark;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.seal-initials i {
+  display: inline-block;
+  flex-shrink: 0;
+
+  color: $blue-steel;
+  font-size: 0.9em;
+  font-style: italic;
+}
+
+/* =========================================
+   9. ENVELOPE OPENING ANIMATION
+========================================= */
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  transition-delay: 150ms;
+}
+
+.envelope.open .envelope-left {
+  transform: rotateY(-115deg);
+  transition-delay: 250ms;
+}
+
+.envelope.open .envelope-right {
+  transform: rotateY(115deg);
+  transition-delay: 250ms;
+}
+
+.envelope.open .envelope-bottom {
+  transform: rotateX(-115deg);
+  transition-delay: 350ms;
+}
+
+.envelope.open .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+  pointer-events: none;
+}
+
+/* =========================================
+   10. COUPLE PHOTO CARD
+========================================= */
+
+.couple-photo {
+  position: absolute;
+  z-index: 8;
+
+  top: 50%;
+  left: 50%;
+
+  width: clamp(190px, 47%, 275px);
+
+  opacity: 0;
+  pointer-events: none;
+
+  transform: translate(-50%, -50%) scale(0.75);
+
+  transition:
+    transform 1.3s cubic-bezier(.2, .75, .25, 1),
+    opacity 700ms ease;
+}
+
+.photo-frame {
+  width: 100%;
+  padding: 14px 14px 17px;
+
+  background: $white;
+  border: 1px solid rgba(85, 123, 154, 0.28);
+
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.22),
+    0 5px 14px rgba(0, 0, 0, 0.12);
+}
+
+.photo-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 5px;
+  padding: 11px 4px 13px;
+}
+
+.photo-kicker {
+  color: $blue-soft;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.photo-title {
+  color: $blue-deep;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-style: italic;
+}
+
+.photo-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+
+  overflow: hidden;
+  background: $blue-light;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 35%;
+  }
+}
+
+.photo-caption {
+  margin: 11px 0 0;
+
+  color: $blue-deep;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+}
+
+.envelope.open .couple-photo {
+  opacity: 1;
+
+  transform: translate(-50%, -50%) scale(1) rotate(-2deg);
+  transition-delay: 650ms;
+}
+
+/* =========================================
+   11. OPENING INSTRUCTIONS
+========================================= */
+
+.envelope-instructions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 7px;
+  padding: 8px 0;
+
+  text-align: center;
+
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.tap-instruction {
+  margin: 0;
+  padding: 0;
+
+  color: rgba(255, 255, 255, 0.90);
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.skip-button {
+  display: inline-block;
+
+  padding: 5px 0;
+  margin: 0;
+
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  color: $white;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: color 250ms ease;
+
+  &:hover {
+    color: $gold;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $gold;
+    outline-offset: 4px;
+  }
+}
+
+.envelope-instructions::before,
+.envelope-instructions::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* =========================================
+   12. DESKTOP SIDE PHOTO GALLERIES
+========================================= */
+
+.side-gallery {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .fabric-background {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  .envelope-scene {
+    width: min(40%, 680px);
+    margin: 0 auto;
+  }
+
+  .side-gallery {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: clamp(230px, 19vw, 330px);
+    gap: clamp(15px, 2vh, 22px);
+
+    transform: translateY(-50%);
+  }
+
+  .side-gallery-left {
+    left: clamp(25px, 3.5vw, 65px);
+  }
+
+  .side-gallery-right {
+    right: clamp(25px, 3.5vw, 65px);
+  }
+
+  .side-photo {
+    width: 100%;
+    height: clamp(230px, 29vh, 330px);
+
+    padding: 8px;
+    overflow: hidden;
+
+    background: $white;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.22),
+      0 4px 10px rgba(0, 0, 0, 0.12);
+
+    transition:
+      transform 450ms ease,
+      box-shadow 450ms ease;
+  }
+
+  .side-photo:nth-child(2) {
+    width: 90%;
+    height: clamp(180px, 23vh, 250px);
+  }
+
+  .side-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .side-gallery-left .side-photo-one {
+    transform: rotate(-3deg);
+  }
+
+  .side-gallery-left .side-photo-two {
+    transform: rotate(2deg);
+  }
+
+  .side-gallery-right .side-photo-three {
+    transform: rotate(3deg);
+  }
+
+  .side-gallery-right .side-photo-four {
+    transform: rotate(-2deg);
+  }
+
+  .side-photo:hover {
+    transform: rotate(0deg) translateY(-5px) scale(1.025);
+
+    box-shadow: 0 20px 38px rgba(0, 0, 0, 0.28);
+  }
+
+  .side-gallery-caption {
+    margin: 5px 0 0;
+
+    color: rgba(255, 255, 255, 0.90);
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    text-align: center;
+  }
+
+  .envelope {
+    width: min(100%, 530px);
+  }
+}
+
+/* =========================================
+   13. WIDE DESKTOP
+========================================= */
+
+@media (min-width: 1600px) {
+  .side-gallery {
+    width: min(23vw, 410px);
+    gap: 20px;
+  }
+
+  .side-photo {
+    height: 34vh;
+    max-height: 410px;
+  }
+
+  .side-photo:nth-child(2) {
+    height: 26vh;
+    max-height: 310px;
+  }
+
+  .side-gallery-left {
+    left: 4vw;
+  }
+
+  .side-gallery-right {
+    right: 4vw;
+  }
+
+  .envelope-scene {
+    width: min(38%, 720px);
+  }
+}
+
+/* =========================================
+   14. SHORT DESKTOP SCREENS
+========================================= */
+
+@media (min-width: 1200px) and (max-height: 750px) {
+  .fabric-background {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .envelope-scene {
+    gap: 10px;
+  }
+
+  .side-gallery {
+    width: clamp(190px, 17vw, 270px);
+    gap: 10px;
+  }
+
+  .side-photo {
+    height: 23vh;
+    min-height: 145px;
+  }
+
+  .side-photo:nth-child(2) {
+    height: 17vh;
+    min-height: 110px;
+  }
+
+  .side-gallery-caption {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   15. DESKTOP AND LAPTOP FIT
+========================================= */
+
+@media (min-width: 1025px) and (max-height: 850px) {
+  .fabric-background {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .envelope-scene {
+    gap: 12px;
+  }
+
+  .eyebrow {
+    margin-bottom: 7px;
+    font-size: 9px;
+  }
+
+  .invitation-heading h1 {
+    font-size: clamp(46px, 4.7vw, 62px);
+  }
+
+  .gold-divider {
+    margin: 9px auto 6px;
+  }
+
+  .couple-names {
+    font-size: 31px;
+  }
+
+  .invitation-description {
+    margin-top: 5px;
+    font-size: 16px;
+  }
+
+  .envelope-instructions {
+    gap: 4px;
+  }
+}
+
+@media (min-width: 1025px) and (max-height: 700px) {
+  .fabric-background {
+    padding: 9px 18px;
+  }
+
+  .fabric-background::before {
+    inset: 9px;
+  }
+
+  .envelope-scene {
+    gap: 7px;
+  }
+
+  .eyebrow {
+    margin-bottom: 4px;
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .invitation-heading h1 {
+    font-size: 43px;
+    line-height: 0.95;
+  }
+
+  .gold-divider {
+    margin: 5px auto 4px;
+  }
+
+  .couple-names {
+    font-size: 25px;
+  }
+
+  .invitation-description {
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .envelope {
+    width: min(43vw, 335px);
+  }
+
+  .wax-seal {
+    width: 54px;
+  }
+
+  .tap-instruction {
+    font-size: 7px;
+  }
+
+  .skip-button {
+    padding: 2px 8px;
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   16. TABLET BACKGROUND AND LAYOUT
+========================================= */
+
+@media (min-width: 481px) and (max-width: 1024px) {
+  .fabric-background {
+    background-color: $navy;
+
+    background-image:
+      linear-gradient(
+        135deg,
+        rgba(15, 35, 58, 0.80),
+        rgba(32, 62, 91, 0.74)
+      ),
+      url('/assets/images/tablet-background.jpg');
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    padding: 28px 20px;
+  }
+
+  .fabric-background::before {
+    inset: 12px;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .envelope-scene {
+    width: min(90%, 760px);
+    gap: clamp(17px, 2.5vh, 26px);
+  }
+
+  .invitation-heading h1 {
+    font-size: clamp(46px, 6vw, 66px);
+    color: $white;
+  }
+
+  .eyebrow {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .couple-names {
+    font-size: 36px;
+    color: $white;
+  }
+
+  .invitation-description {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .envelope {
+    width: min(68vw, 470px);
+  }
+
+  .wax-seal {
+    width: 68px;
+  }
+
+  .side-gallery {
+    display: none !important;
+  }
+}
+
+/* =========================================
+   17. MOBILE BACKGROUND AND LAYOUT
+========================================= */
+
+@media (max-width: 480px) {
+  .fabric-background {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 26px 14px;
+
+    background-color: $navy;
+
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(15, 35, 58, 0.82) 0%,
+        rgba(20, 43, 67, 0.76) 48%,
+        rgba(15, 35, 58, 0.84) 100%
+      ),
+      url('/assets/images/mobile-background.jpg');
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+
+  .fabric-background::before {
+    inset: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .fabric-background::after {
+    opacity: 0.08;
+  }
+
+  .envelope-scene {
+    width: 96%;
+    gap: 20px;
+  }
+
+  .invitation-heading {
+    padding: 8px 4px;
+  }
+
+  .eyebrow {
+    margin-bottom: 9px;
+    font-size: 8px;
+    letter-spacing: 2.7px;
+    color: rgba(255, 255, 255, 0.90);
+  }
+
+  .invitation-heading h1 {
+    font-size: clamp(42px, 10.5vw, 56px);
+    line-height: 0.98;
+    color: $white;
+  }
+
+  .gold-divider {
+    margin: 11px auto 8px;
+  }
+
+  .couple-names {
+    font-size: 32px;
+    color: $white;
+  }
+
+  .invitation-description {
+    max-width: 320px;
+    margin-top: 7px;
+
+    font-size: 16px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.93);
+  }
+
+  .envelope {
+    width: min(92vw, 420px);
+  }
+
+  .wax-seal {
+    width: 60px;
+  }
+
+  .seal-initials {
+    font-size: 15px;
+  }
+
+  .couple-photo {
+    width: 51%;
+  }
+
+  .photo-frame {
+    padding: 10px 10px 13px;
+  }
+
+  .photo-heading {
+    padding: 8px 3px 11px;
+  }
+
+  .photo-title {
+    font-size: 22px;
+  }
+
+  .photo-caption {
+    font-size: 11px;
+  }
+
+  .envelope-instructions {
+    gap: 6px;
+    padding: 8px 0 !important;
+  }
+
+  .tap-instruction {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.90);
+  }
+
+  .skip-button {
+    font-size: 17px;
+    color: $white;
+  }
+
+  .side-gallery {
+    display: none !important;
+  }
+}
+
+/* =========================================
+   18. SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .fabric-background {
+    padding: 20px 10px;
+  }
+
+  .envelope-scene {
+    width: 97%;
+    gap: 16px;
+  }
+
+  .eyebrow {
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
+
+  .invitation-heading h1 {
+    font-size: 39px;
+  }
+
+  .couple-names {
+    font-size: 27px;
+  }
+
+  .invitation-description {
+    font-size: 14px;
+  }
+
+  .envelope {
+    width: 91vw;
+  }
+
+  .couple-photo {
+    width: 53%;
+  }
+
+  .wax-seal {
+    width: 53px;
+  }
+
+  .seal-initials {
+    font-size: 14px;
+  }
+
+  .tap-instruction {
+    font-size: 7px;
+    letter-spacing: 1.7px;
+  }
+
+  .skip-button {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   19. LANDSCAPE PHONES
+========================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .fabric-background {
+    padding: 9px 15px;
+  }
+
+  .envelope-scene {
+    width: min(58vw, 430px);
+    gap: 7px;
+  }
+
+  .eyebrow {
+    margin-bottom: 3px;
+    font-size: 7px;
+  }
+
+  .invitation-heading h1 {
+    font-size: 34px;
+  }
+
+  .gold-divider {
+    margin: 4px auto;
+  }
+
+  .couple-names {
+    font-size: 21px;
+  }
+
+  .invitation-description {
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  .envelope {
+    width: min(45vw, 290px);
+  }
+
+  .wax-seal {
+    width: 46px;
+  }
+
+  .envelope-instructions {
+    gap: 2px;
+  }
+
+  .tap-instruction {
+    font-size: 7px;
+  }
+
+  .skip-button {
+    padding: 2px 5px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   20. ANIMATIONS
+========================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   21. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .side-photo:hover {
+    transform: none;
+  }
+}

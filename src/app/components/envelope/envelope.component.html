@@ -1,0 +1,154 @@
+
+<section class="envelope-landing">
+  <div class="fabric-background">
+
+    <!-- Decorative stars -->
+    <div class="background-decoration decoration-top">
+      ✧
+    </div>
+
+    <div class="background-decoration decoration-bottom">
+      ✧
+    </div>
+
+    <!-- LEFT SIDE PHOTO GALLERY - DESKTOP ONLY -->
+    <aside class="side-gallery side-gallery-left" aria-label="Wedding photos">
+
+      <div class="side-photo side-photo-one">
+        <img
+          src="assets/images/gallery-1.jpg"
+          alt="Byron and Ivy wedding portrait"
+        />
+      </div>
+
+      <div class="side-photo side-photo-two">
+        <img
+          src="assets/images/gallery-2.jpg"
+          alt="Byron and Ivy together"
+        />
+      </div>
+
+      <p class="side-gallery-caption">
+        The beginning of forever
+      </p>
+
+    </aside>
+
+    <!-- CENTER INVITATION -->
+    <main class="envelope-scene">
+
+      <!-- Invitation introduction -->
+      <header class="invitation-heading">
+
+        <p class="eyebrow">
+          TO OUR DEAREST FAMILY &amp; FRIENDS
+        </p>
+
+        <h1>Two Hearts, One Forever</h1>
+
+        <div class="gold-divider">
+          <span></span>
+          <i>✦</i>
+          <span></span>
+        </div>
+
+        <p class="couple-names">
+          Byron <span>&amp;</span> Ivy
+        </p>
+
+        <p class="invitation-description">
+          You are warmly invited to celebrate with us.
+        </p>
+
+      </header>
+
+      <!-- Envelope -->
+      <div class="envelope" [class.open]="isOpen">
+
+        <div class="envelope-back"></div>
+
+        <div class="envelope-paper"></div>
+
+        <!-- Couple photo revealed after opening -->
+        <div class="couple-photo">
+          <div class="photo-frame">
+
+            <div class="photo-heading">
+              <span class="photo-kicker">
+                THE BEGINNING OF FOREVER
+              </span>
+            </div>
+
+            <div class="photo-image">
+              <img
+                src="assets/images/couple.jpg"
+                alt="Byron and Ivy"
+              />
+            </div>
+
+            <p class="photo-caption">
+              A love written in our hearts.
+            </p>
+
+          </div>
+        </div>
+
+        <!-- Envelope folds -->
+        <div class="envelope-left"></div>
+        <div class="envelope-right"></div>
+        <div class="envelope-bottom"></div>
+        <div class="envelope-flap"></div>
+
+        <!-- Silver seal -->
+        <button
+          class="wax-seal"
+          type="button"
+          aria-label="Open wedding invitation"
+          [disabled]="isOpen"
+          (click)="openEnvelope()"
+        >
+          <span class="seal-initials">
+            B&nbsp;<i>&amp;</i>&nbsp;I
+          </span>
+        </button>
+
+      </div>
+
+      <!-- Instructions -->
+      @if (!isOpen) {
+        <div class="envelope-instructions">
+
+          <p class="tap-instruction">
+            TAP THE SEAL TO OPEN
+          </p>
+
+        </div>
+      }
+
+    </main>
+
+    <!-- RIGHT SIDE PHOTO GALLERY - DESKTOP ONLY -->
+    <aside class="side-gallery side-gallery-right" aria-label="More wedding photos">
+
+      <div class="side-photo side-photo-three">
+        <img
+          src="assets/images/gallery-3.jpg"
+          alt="Byron and Ivy romantic moment"
+        />
+      </div>
+
+      <div class="side-photo side-photo-four">
+        <img
+          src="assets/images/gallery-4.jpg"
+          alt="Byron and Ivy couple photograph"
+        />
+      </div>
+
+      <p class="side-gallery-caption">
+        A story written in love
+      </p>
+
+    </aside>
+
+  </div>
+</section>
